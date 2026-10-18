@@ -1,0 +1,15 @@
+{
+  "name": "tinynotes-cloudflare-feasibility",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "bun check.mjs",
+    "bundle": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev --local --port 8788 --inspector-port 9230",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail --format json"
+  },
+  "devDependencies": {
+    "wrangler": "4.151.1"
+  }
+}
