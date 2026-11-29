@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tinynotes
+    runtime: docker
+    plan: 0.5c-512mb
+    healthCheckPath: /
+    disk:
+      name: tinynotes-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /var/data/tinynotes.db
+      - key: APP_URL
+        fromService:
+          type: web
+          name: tinynotes
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SHARE_TOKEN_SECRET
+        sync: false

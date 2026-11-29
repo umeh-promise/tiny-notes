@@ -17,6 +17,31 @@ bun run dev
 Open [localhost:3000](http://localhost:3000). Use `bun run build` to create a production
 build and `bun run start` to serve it.
 
+## Render deployment
+
+Render supports Bun as a native runtime, so Docker is optional. This repository also
+includes a `Dockerfile` and `render.yaml`; the Blueprint builds the Docker image and
+attaches a persistent disk for SQLite. Apply the Blueprint from Render's dashboard.
+
+The disk is mounted at `/var/data`, and `DB_PATH` points the app to
+`/var/data/tinynotes.db`. The container applies pending migrations before starting
+Next.js. SQLite requires one service instance; the configured persistent disk also
+requires a paid Render web service. Free Render services discard local files when
+they restart or redeploy, so they cannot safely store this app's SQLite database.
+
+During the first Blueprint setup, provide `SHARE_TOKEN_SECRET` when Render prompts
+for it. Generate a compatible value with the command below; keep it stable across
+deployments and back it up with the database. The Blueprint generates `AUTH_SECRET`
+and sets `APP_URL` to the service's assigned Render URL. If you add a custom domain,
+update `APP_URL` in the Render environment to that domain's HTTPS origin.
+
+```sh
+bun -e 'console.log(Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url"))'
+```
+
+The image can also be built and run locally with Docker. Provide `AUTH_SECRET`,
+`SHARE_TOKEN_SECRET`, and a persistent host directory mounted at `/var/data`.
+
 Development and production builds use Webpack, with Bun as the runtime. This avoids
 the Bun/Turbopack external-package resolution failure that can report a missing
 `better-auth-<hash>` package on a fresh start ([upstream issue](https://github.com/vercel/next.js/issues/86866)).
