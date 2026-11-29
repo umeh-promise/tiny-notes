@@ -8,7 +8,7 @@ RUN bun install --frozen-lockfile
 FROM dependencies AS builder
 
 COPY . .
-RUN bun run build
+RUN mkdir -p public && bun run build
 
 FROM oven/bun:1.4.2 AS runner
 
