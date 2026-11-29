@@ -9,9 +9,6 @@ blob-report
 .agents
 .codex
 experiments
-tests
-*.test.ts
-*.test.tsx
 .env*
 !.env.example
 data
